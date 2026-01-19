@@ -35,6 +35,7 @@ Widget build(BuildContext context) {
       onNavigate: scrollTo,
       homeKey: homeKey,
       aboutKey: aboutKey,
+      serviceKey: serviceKey,
       projectsKey: projectsKey,
       contactKey: contactKey,
     ),
@@ -44,9 +45,9 @@ Widget build(BuildContext context) {
           Container(key: homeKey, child: HomeSection()),
           Container(key:serviceKey ,child: ServicesSection(),),
           Container(key: aboutKey, child: AboutSection()),
-          Container(key: projectsKey, child: ProjectsSection()),
+          Container(key: projectsKey, child: ProjectSection()),
           Container(key: contactKey, child: ContactSection()),
-          Container( child: FooterSection(),)
+          FooterSection()
         ],
       ),
     ),

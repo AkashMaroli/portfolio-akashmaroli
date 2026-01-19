@@ -6,6 +6,7 @@ class DesktopHeader extends StatelessWidget {
     super.key,
     required this.onNavigate,
     required this.homeKey,
+    required this.serviceKey,
     required this.aboutKey,
     required this.projectsKey,
     required this.contactKey,
@@ -13,90 +14,110 @@ class DesktopHeader extends StatelessWidget {
 
   final void Function(GlobalKey) onNavigate;
   final GlobalKey homeKey;
+  final GlobalKey serviceKey;
   final GlobalKey aboutKey;
   final GlobalKey projectsKey;
   final GlobalKey contactKey;
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: AppThemeColor.appThemeBackgroundColor,
-      elevation: 0,
-
-      /// 🔹 Entire header layout
-      title: Row(
+    return Container(
+      height: 80,
+      padding: const EdgeInsets.symmetric(horizontal: 80),
+      decoration: BoxDecoration(
+        color: AppThemeColor.appThemeBackgroundColor,
+        border: Border(
+          bottom: BorderSide(color: Colors.grey.withOpacity(0.1), width: 1),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          /// Left - Logo
+          // Logo
           const Text(
             '.Dev',
             style: TextStyle(
               color: AppThemeColor.appThemeColor,
               fontWeight: FontWeight.bold,
+              fontSize: 24,
+              letterSpacing: 2,
             ),
           ),
 
-          /// Center - Navigation
-          Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _NavButton('Home', () => onNavigate(homeKey)),
-                _NavButton('Services', () => onNavigate(homeKey)),
-                _NavButton('About me', () => onNavigate(aboutKey)),
-                _NavButton('Portfolio', () => onNavigate(projectsKey)),
-                _NavButton('Contact me', () => onNavigate(contactKey)),
-              ],
+          // Navigation Links
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _NavButton('Home', () => onNavigate(homeKey)),
+              _NavButton('Services', () => onNavigate(serviceKey)),
+              _NavButton('About me', () => onNavigate(aboutKey)),
+              _NavButton('Portfolio', () => onNavigate(projectsKey)),
+              _NavButton('Contact me', () => onNavigate(contactKey)),
+            ],
+          ),
+
+          // Hire Me Button
+          ElevatedButton(
+            onPressed: () => onNavigate(contactKey),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppThemeColor.appThemeColor,
+              foregroundColor: Colors.black,
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+              minimumSize: const Size(0, 48),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              elevation: 0,
+            ),
+            child: const Text(
+              'Hire Me',
+              style: TextStyle(
+                color: AppThemeColor.appTextColor,
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
       ),
-
-      /// Right - CTA Button
-      actions: [
-        Padding(
-          padding: const EdgeInsets.only(right: 16),
-          child: Tooltip(message: 'Hire me',
-            child: ElevatedButton(
-              onPressed: () {
-                // CTA action
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppThemeColor.appThemeColor,
-                foregroundColor: Colors.black,
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              ),
-              child: const Text('Hire Me',style: TextStyle(color: AppThemeColor.appTextColor),),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
 
-class _NavButton extends StatelessWidget {
+class _NavButton extends StatefulWidget {
   const _NavButton(this.label, this.onTap);
   final String label;
   final VoidCallback onTap;
 
   @override
+  State<_NavButton> createState() => _NavButtonState();
+}
+
+class _NavButtonState extends State<_NavButton> {
+  bool _isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: '$label Section',
-      mouseCursor: MouseCursor.uncontrolled,
-      child: TextButton(
-        onPressed: onTap,
-        style: ButtonStyle(
-          foregroundColor: WidgetStateProperty.resolveWith<Color>((
-            Set<WidgetState> states,
-          ) {
-            if (states.contains(WidgetState.hovered)) {
-              return AppThemeColor.appThemeColor; // Color when hovered
-            }
-            return AppThemeColor.appTextColor; // Default color
-          }),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            widget.label,
+            style: TextStyle(
+              fontSize: 15,
+              color:
+                  _isHovered
+                      ? AppThemeColor.appThemeColor
+                      : AppThemeColor.appFadeTextColor,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
         ),
-        child: Text(label),
       ),
     );
   }

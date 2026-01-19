@@ -9,6 +9,7 @@ class ResponsiveHeader extends StatelessWidget
     super.key,
     required this.onNavigate,
     required this.homeKey,
+    required this.serviceKey,
     required this.aboutKey,
     required this.projectsKey,
     required this.contactKey,
@@ -17,6 +18,7 @@ class ResponsiveHeader extends StatelessWidget
   final void Function(GlobalKey) onNavigate;
   final GlobalKey homeKey;
   final GlobalKey aboutKey;
+  final GlobalKey serviceKey;
   final GlobalKey projectsKey;
   final GlobalKey contactKey;
 
@@ -29,6 +31,7 @@ class ResponsiveHeader extends StatelessWidget
             onNavigate: onNavigate,
             homeKey: homeKey,
             aboutKey: aboutKey,
+            serviceKey: serviceKey,
             projectsKey: projectsKey,
             contactKey: contactKey,
           )

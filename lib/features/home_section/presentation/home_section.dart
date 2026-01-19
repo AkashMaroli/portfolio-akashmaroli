@@ -31,9 +31,7 @@ class HomeSection extends StatelessWidget {
             child: _buildContentSection(false),
           ),
         ),
-        Expanded(
-          child: _buildProfileImage(false),
-        ),
+        Expanded(child: _buildProfileImage(false)),
       ],
     );
   }
@@ -50,7 +48,8 @@ class HomeSection extends StatelessWidget {
 
   Widget _buildContentSection(bool isMobile) {
     return Column(
-      crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment:
+          isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
         Text(
           'Hi I am',
@@ -83,7 +82,7 @@ class HomeSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        
+
         // Social Media Icons
         Wrap(
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
@@ -95,9 +94,9 @@ class HomeSection extends StatelessWidget {
             websiteConnection(FontAwesomeIcons.whatsapp),
           ],
         ),
-        
+
         const SizedBox(height: 20),
-        
+
         // Buttons
         Wrap(
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
@@ -169,16 +168,10 @@ class HomeSection extends StatelessWidget {
             ),
           ],
         ),
-        
-        if (!isMobile) ...[
-          const SizedBox(height: 40),
-          _buildStatsSection(),
-        ],
-        
-        if (isMobile) ...[
-          const SizedBox(height: 40),
-          _buildStatsSection(),
-        ],
+
+        if (!isMobile) ...[const SizedBox(height: 40), _buildStatsSection()],
+
+        if (isMobile) ...[const SizedBox(height: 40), _buildStatsSection()],
       ],
     );
   }
@@ -189,10 +182,7 @@ class HomeSection extends StatelessWidget {
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(
-            color: AppThemeColor.appThemeColor,
-            width: 2,
-          ),
+          border: Border.all(color: AppThemeColor.appThemeColor, width: 2),
         ),
         child: CircleAvatar(
           radius: isMobile ? 150 : 230,
@@ -249,31 +239,31 @@ class HomeSection extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           label,
-          style: TextStyle(
-            color: AppThemeColor.appFadeTextColor,
-            fontSize: 14,
-          ),
+          style: TextStyle(color: AppThemeColor.appFadeTextColor, fontSize: 14),
         ),
       ],
     );
   }
 
   Widget websiteConnection(IconData icon) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: const Color(0xFF1a1a1a),
-      ),
-      child: IconButton(
-        onPressed: () {},
-        icon: FaIcon(icon, color: AppThemeColor.appFadeTextColor),
-        style: ButtonStyle(
-          foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-            if (states.contains(WidgetState.hovered)) {
-              return AppThemeColor.appThemeColor;
-            }
-            return AppThemeColor.appTextColor;
-          }),
+    return IconButton(
+      onPressed: () {},
+      icon: FaIcon(icon),
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
+          if (states.contains(WidgetState.hovered)) {
+            return AppThemeColor.appThemeColor; // 👈 hover bg
+          }
+          return const Color(0xFF1a1a1a); // 👈 normal bg
+        }),
+        foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.hovered)) {
+            return AppThemeColor.appTextColor; // 👈 hover icon
+          }
+          return AppThemeColor.appFadeTextColor; // 👈 normal icon
+        }),
+        shape: WidgetStateProperty.all(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         ),
       ),
     );
