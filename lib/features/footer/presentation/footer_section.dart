@@ -1,25 +1,12 @@
 import 'package:akashmaroliportfolio/core/theme/app_theme_color.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 class FooterSection extends StatelessWidget {
   const FooterSection({
     super.key,
-    // required this.onNavigate,
-    // required this.homeKey,
-    // required this.servicesKey,
-    // required this.aboutKey,
-    // required this.projectsKey,
-    // required this.contactKey,
-  });
 
-  // final void Function(GlobalKey) onNavigate;
-  // final GlobalKey homeKey;
-  // final GlobalKey servicesKey;
-  // final GlobalKey aboutKey;
-  // final GlobalKey projectsKey;
-  // final GlobalKey contactKey;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,37 +40,6 @@ class FooterSection extends StatelessWidget {
               letterSpacing: 2,
             ),
           ),
-          
-          SizedBox(height: isMobile ? 24 : 32),
-          
-          // Navigation Links
-          // Wrap(
-          //   alignment: WrapAlignment.center,
-          //   spacing: isMobile ? 20 : 40,
-          //   runSpacing: 12,
-          //   children: [
-          //     _buildNavLink('Home', () => onNavigate(homeKey)),
-          //     _buildNavLink('Services', () => onNavigate(servicesKey)),
-          //     _buildNavLink('About me', () => onNavigate(aboutKey)),
-          //     _buildNavLink('Portfolio', () => onNavigate(projectsKey)),
-          //     _buildNavLink('Contact me', () => onNavigate(contactKey)),
-          //   ],
-          // ),
-          
-          SizedBox(height: isMobile ? 24 : 32),
-          
-          // Social Media Icons
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 16,
-            children: [
-              _buildSocialIcon(FontAwesomeIcons.instagram),
-              _buildSocialIcon(FontAwesomeIcons.twitter),
-              _buildSocialIcon(FontAwesomeIcons.linkedin),
-              _buildSocialIcon(FontAwesomeIcons.facebook),
-            ],
-          ),
-          
           SizedBox(height: isMobile ? 24 : 32),
           
           // Contact Information
@@ -142,34 +98,6 @@ class FooterSection extends StatelessWidget {
             fontWeight: FontWeight.w400,
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildSocialIcon(IconData icon) {
-    return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: const Color(0xFF1a1a1a),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: IconButton(
-        onPressed: () {},
-        icon: FaIcon(
-          icon,
-          size: 16,
-          color: AppThemeColor.appFadeTextColor,
-        ),
-        style: ButtonStyle(
-          foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-            if (states.contains(WidgetState.hovered)) {
-              return AppThemeColor.appThemeColor;
-            }
-            return AppThemeColor.appFadeTextColor;
-          }),
-        ),
-        padding: EdgeInsets.zero,
       ),
     );
   }

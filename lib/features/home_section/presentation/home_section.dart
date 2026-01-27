@@ -1,4 +1,9 @@
+import 'dart:developer';
+
+import 'package:akashmaroliportfolio/core/config/env.dart';
+import 'package:akashmaroliportfolio/core/services/resume_services.dart';
 import 'package:akashmaroliportfolio/core/theme/app_theme_color.dart';
+import 'package:akashmaroliportfolio/core/utils/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -10,7 +15,7 @@ class HomeSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final breakpoints = ResponsiveBreakpoints.of(context);
     final isMobile = breakpoints.isMobile;
-
+    log(breakpoints.toString());
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(
@@ -88,10 +93,23 @@ class HomeSection extends StatelessWidget {
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
           spacing: 8,
           children: [
-            websiteConnection(FontAwesomeIcons.instagram),
-            websiteConnection(FontAwesomeIcons.github),
-            websiteConnection(FontAwesomeIcons.linkedinIn),
-            websiteConnection(FontAwesomeIcons.whatsapp),
+            websiteConnection(
+              icon: FontAwesomeIcons.instagram,
+              url:AppEnv.instagramUrl,
+            ),
+            websiteConnection(
+              icon: FontAwesomeIcons.github,
+              url: AppEnv.githubUrl,
+            ),
+            websiteConnection(
+              icon: FontAwesomeIcons.linkedinIn,
+              url: AppEnv.linkedInUrl,
+            ),
+            websiteConnection(
+              icon: FontAwesomeIcons.whatsapp,
+              url:
+                  AppEnv.whatsappUrl,
+            ),
           ],
         ),
 
@@ -130,7 +148,9 @@ class HomeSection extends StatelessWidget {
               message: 'Download CV',
               margin: const EdgeInsets.only(top: 10),
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  ResumeService.downloadResume();
+                },
                 style: ButtonStyle(
                   backgroundColor: WidgetStateProperty.all(
                     AppThemeColor.appThemeBackgroundColor,
@@ -204,21 +224,21 @@ class HomeSection extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildStatItem('5+', 'Experiences'),
+          _buildStatItem('2+', 'Experiences'),
           Container(
             height: 40,
             width: 1,
             color: Colors.grey.withOpacity(0.3),
             margin: const EdgeInsets.symmetric(horizontal: 24),
           ),
-          _buildStatItem('20+', 'Project done'),
+          _buildStatItem('10+', 'Project done'),
           Container(
             height: 40,
             width: 1,
             color: Colors.grey.withOpacity(0.3),
             margin: const EdgeInsets.symmetric(horizontal: 24),
           ),
-          _buildStatItem('80+', 'Happy Clients'),
+          _buildStatItem('15+', 'Features Implemented'),
         ],
       ),
     );
@@ -245,22 +265,22 @@ class HomeSection extends StatelessWidget {
     );
   }
 
-  Widget websiteConnection(IconData icon) {
+  Widget websiteConnection({required IconData icon, required String url}) {
     return IconButton(
-      onPressed: () {},
+      onPressed: () => launchExternalUrl(url),
       icon: FaIcon(icon),
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.hovered)) {
-            return AppThemeColor.appThemeColor; // 👈 hover bg
+            return AppThemeColor.appThemeColor;
           }
-          return const Color(0xFF1a1a1a); // 👈 normal bg
+          return const Color(0xFF1a1a1a);
         }),
         foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
           if (states.contains(WidgetState.hovered)) {
-            return AppThemeColor.appTextColor; // 👈 hover icon
+            return AppThemeColor.appTextColor;
           }
-          return AppThemeColor.appFadeTextColor; // 👈 normal icon
+          return AppThemeColor.appFadeTextColor;
         }),
         shape: WidgetStateProperty.all(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

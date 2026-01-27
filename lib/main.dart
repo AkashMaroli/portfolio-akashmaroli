@@ -21,9 +21,9 @@ class MyApp extends StatelessWidget {
           (context, child) => ResponsiveBreakpoints.builder(
             child: child!,
             breakpoints: const [
-              Breakpoint(start: 0, end: 700, name: MOBILE),
+              Breakpoint(start: 0, end: 1200, name: MOBILE),
               // Breakpoint(start: 700, end: 1023, name: TABLET),
-              Breakpoint(start: 701, end: double.infinity, name: DESKTOP),
+              Breakpoint(start: 1201, end: double.infinity, name: DESKTOP),
             ],
           ),
       home: HomePage(),

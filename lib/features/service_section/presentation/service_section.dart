@@ -8,7 +8,7 @@ class ServicesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final breakpoints = ResponsiveBreakpoints.of(context);
     final isMobile = breakpoints.isMobile;
-
+    
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(
@@ -60,7 +60,6 @@ class ServicesSection extends StatelessWidget {
         icon: Icons.code,
         title: 'Flutter Dev',
         description: 'Building high-performance cross-platform mobile applications for iOS and Android.',
-        isHighlighted: true,
       ),
       ServiceItem(
         icon: Icons.language,
@@ -76,12 +75,11 @@ class ServicesSection extends StatelessWidget {
         icon: Icons.storage,
         title: 'Backend',
         description: 'Robust backend integration using Firebase, Supabase, and RESTful APIs.',
-        isHighlighted: true,
       ),
       ServiceItem(
         icon: Icons.rocket_launch,
         title: 'Deployment',
-        description: 'End-to-end app deployment and maintenance on App Store and Google Play Store.',
+        description: 'End-to-end app deployment and maintenance on Apkpure and Amazone App store.',
       ),
     ];
 
@@ -89,7 +87,7 @@ class ServicesSection extends StatelessWidget {
       return Column(
         children: services.map((service) => Padding(
           padding: const EdgeInsets.only(bottom: 20),
-          child: _buildServiceCard(service),
+          child: _buildServiceCard(service,isMobile),
         )).toList(),
       );
     } else {
@@ -99,14 +97,15 @@ class ServicesSection extends StatelessWidget {
         alignment: WrapAlignment.center,
         children: services.map((service) => SizedBox(
           width: 350,
-          child: _buildServiceCard(service),
+          child: _buildServiceCard(service,isMobile),
         )).toList(),
       );
     }
   }
 
-  Widget _buildServiceCard(ServiceItem service) {
+  Widget _buildServiceCard(ServiceItem service,bool isMobile) {
     return Container(
+      height: isMobile? 230: 260,
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: const Color(0xFF151515),

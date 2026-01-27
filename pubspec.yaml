@@ -42,7 +42,10 @@ dependencies:
   google_fonts: ^6.3.2
   # //!------storing--and--retriving--pdf-------
   supabase_flutter: ^2.12.0
+  # //!------for--special--icons-------
   font_awesome_flutter: ^10.9.1
+  # //!------connect--with--browser-------
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
