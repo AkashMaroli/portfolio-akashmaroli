@@ -1,3 +1,4 @@
+import 'package:akashmaroliportfolio/core/services/resume_services.dart';
 import 'package:akashmaroliportfolio/core/theme/app_theme_color.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -113,7 +114,9 @@ class AboutSection extends StatelessWidget {
         Align(
           alignment: isMobile ? Alignment.center : Alignment.centerLeft,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              ResumeService.downloadResume();
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppThemeColor.appThemeColor,
               foregroundColor: Colors.black,

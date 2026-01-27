@@ -1,5 +1,6 @@
+import 'package:akashmaroliportfolio/core/config/env.dart';
+import 'package:akashmaroliportfolio/core/utils/url_launcher.dart';
 import 'package:flutter/material.dart';
-
 
 class ProjectSection extends StatelessWidget {
   const ProjectSection({Key? key}) : super(key: key);
@@ -15,9 +16,9 @@ class ProjectSection extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // Featured Project Header
+          // Header
           Text(
-            'Featured Project',
+            'Featured Projects',
             style: TextStyle(
               color: Colors.deepOrange,
               fontSize: 14,
@@ -27,7 +28,7 @@ class ProjectSection extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Example Project',
+            'Real World Applications',
             style: TextStyle(
               color: Colors.white,
               fontSize: MediaQuery.of(context).size.width > 600 ? 48 : 32,
@@ -35,21 +36,36 @@ class ProjectSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 60),
-          
-          // First Project Card
+
+          // Project 1 - MedValley
           _buildProjectCard(
             context,
             isReversed: false,
+            title: 'MedValley',
+            description:
+                'A mini hospital management system with Patient, Doctor, and Admin modules. '
+                'Implemented secure authentication and role-based access control using Firebase Authentication. '
+                'Integrated Supabase for real-time database operations and secure file uploads. '
+                'Handled appointment booking, real-time updates, and error recovery while following clean architecture. '
+                'Used Bloc, GetX, and Riverpod for scalable and maintainable state management.',
             imageWidget: _buildProjectImage1(),
+            urlGit: AppEnv.medvalleyGitUrl,urlApp: AppEnv.medvalleyAppUrl
           ),
-          
+
           const SizedBox(height: 100),
-          
-          // Second Project Card
+
+          // Project 2 - Destinoz
           _buildProjectCard(
             context,
             isReversed: true,
+            title: 'Destinoz',
+            description:
+                'An offline-first travel companion application that helps users manage must-visit places, '
+                'travel budgets, and personal travel journals. '
+                'Built using Hive local database for fast and efficient offline data storage and retrieval. '
+                'Focused on clean UI, smooth UX, and reliable performance without internet dependency.',
             imageWidget: _buildProjectImage2(),
+            urlGit:AppEnv.destinozGitUrl ,urlApp:AppEnv.destinozAppUrl ,
           ),
         ],
       ),
@@ -59,12 +75,16 @@ class ProjectSection extends StatelessWidget {
   Widget _buildProjectCard(
     BuildContext context, {
     required bool isReversed,
+    required String title,
+    required String description,
     required Widget imageWidget,
+    required String urlGit,
+    required String urlApp,
   }) {
     final isDesktop = MediaQuery.of(context).size.width > 900;
-    
+
     final contentWidget = Container(
-      constraints: BoxConstraints(maxWidth: 500),
+      constraints: const BoxConstraints(maxWidth: 500),
       child: Column(
         crossAxisAlignment: isReversed && isDesktop
             ? CrossAxisAlignment.end
@@ -81,8 +101,8 @@ class ProjectSection extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Example Project',
-            style: TextStyle(
+            title,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 32,
               fontWeight: FontWeight.bold,
@@ -90,13 +110,14 @@ class ProjectSection extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            'A web app for visualizing personalized Spotify data. View your top artists, top tracks, recently played tracks, and detailed audio information about each track. Create and save new playlists of recommended tracks based on your existing playlists and more.',
+            description,
             style: TextStyle(
               color: Colors.grey[400],
               fontSize: 16,
               height: 1.6,
             ),
-            textAlign: isReversed && isDesktop ? TextAlign.right : TextAlign.left,
+            textAlign:
+                isReversed && isDesktop ? TextAlign.right : TextAlign.left,
           ),
           const SizedBox(height: 32),
           Row(
@@ -104,9 +125,9 @@ class ProjectSection extends StatelessWidget {
                 ? MainAxisAlignment.end
                 : MainAxisAlignment.start,
             children: [
-              _buildIconButton(Icons.code),
+              _buildIconButton(Icons.code,urlGit),
               const SizedBox(width: 16),
-              _buildIconButton(Icons.open_in_new),
+              _buildIconButton(Icons.open_in_new,urlApp),
             ],
           ),
         ],
@@ -125,7 +146,6 @@ class ProjectSection extends StatelessWidget {
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: isReversed
           ? [
               Expanded(child: contentWidget),
@@ -140,225 +160,82 @@ class ProjectSection extends StatelessWidget {
     );
   }
 
+  // ---------------- PROJECT IMAGES ----------------
+
   Widget _buildProjectImage1() {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.grey[900],
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[800]!, width: 1),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Stack(
-          children: [
-            Container(
-              height: 400,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Colors.grey[900]!,
-                    Colors.grey[850]!,
-                  ],
-                ),
-              ),
-              child: Center(
-                child: Container(
-                  width: 280,
-                  height: 200,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(4),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.3),
-                        blurRadius: 20,
-                        offset: Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  padding: EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(Icons.music_note, size: 40, color: Colors.grey[300]),
-                          Spacer(),
-                          Icon(Icons.close, size: 20, color: Colors.grey),
-                        ],
-                      ),
-                      Spacer(),
-                      Text(
-                        'This timeline reflects\nmy personality (50sec)',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[200],
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          'INTRO 3:44:17',
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: Colors.grey[700],
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return _imageWrapper(
+      child: Icon(Icons.local_hospital,
+          size: 80, color: Colors.deepOrange),
     );
   }
 
   Widget _buildProjectImage2() {
+    return _imageWrapper(
+      child: Icon(Icons.travel_explore,
+          size: 80, color: Colors.deepOrange),
+    );
+  }
+
+  Widget _imageWrapper({required Widget child}) {
     return Container(
+      height: 400,
       decoration: BoxDecoration(
         color: Colors.grey[900],
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[800]!, width: 1),
+        border: Border.all(color: Colors.grey[800]!),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+      child: Center(
         child: Container(
-          height: 400,
+          width: 260,
+          height: 200,
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Colors.grey[900]!,
-                Colors.grey[850]!,
-              ],
-            ),
-          ),
-          child: Center(
-            child: Container(
-              width: 280,
-              height: 240,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(4),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.3),
-                    blurRadius: 20,
-                    offset: Offset(0, 10),
-                  ),
-                ],
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(6),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.3),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
               ),
-              padding: EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.wb_sunny_outlined, size: 16, color: Colors.grey[400]),
-                      SizedBox(width: 8),
-                      Text(
-                        'Today at 2:31 pm',
-                        style: TextStyle(fontSize: 10, color: Colors.grey[500]),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 16),
-                  Text(
-                    'Form 1 Information',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.grey[800],
-                    ),
-                  ),
-                  SizedBox(height: 16),
-                  _buildFormField('Name'),
-                  SizedBox(height: 12),
-                  _buildFormField('Password'),
-                  Spacer(),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey[300]!),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.login, size: 14, color: Colors.grey[600]),
-                          SizedBox(width: 6),
-                          Text(
-                            'IMPORT ENTRY CANS',
-                            style: TextStyle(
-                              fontSize: 9,
-                              color: Colors.grey[600],
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            ],
           ),
+          child: Center(child: child),
         ),
       ),
     );
   }
 
-  Widget _buildFormField(String label) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            color: Colors.grey[600],
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        SizedBox(height: 4),
-        Container(
-          height: 32,
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey[300]!),
-            borderRadius: BorderRadius.circular(4),
-          ),
-        ),
-      ],
-    );
-  }
+Widget _buildIconButton(IconData icon, String url) {
+  final isHovered = ValueNotifier(false);
 
-  Widget _buildIconButton(IconData icon) {
-    return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.deepOrange, width: 2),
-        borderRadius: BorderRadius.circular(4),
+  return MouseRegion(
+    cursor: SystemMouseCursors.click,
+    onEnter: (_) => isHovered.value = true,
+    onExit: (_) => isHovered.value = false,
+    child: GestureDetector(
+      onTap: () => launchExternalUrl(url),
+      child: ValueListenableBuilder<bool>(
+        valueListenable: isHovered,
+        builder: (context, hovered, _) {
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: hovered ? Colors.deepOrange : Colors.transparent,
+              border: Border.all(color: Colors.deepOrange, width: 2),
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Icon(
+              icon,
+              size: 20,
+              color: hovered ? Colors.black : Colors.deepOrange,
+            ),
+          );
+        },
       ),
-      child: Icon(
-        icon,
-        color: Colors.deepOrange,
-        size: 20,
-      ),
-    );
-  }
+    ),
+  );
+}
+
 }
